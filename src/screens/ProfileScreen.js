@@ -66,8 +66,8 @@ export default function ProfileScreen() {
             </TouchableOpacity>
           </View>
 
-          <Text style={styles.userName}>Lê Đức Tài</Text>
-          <Text style={styles.userEmail}>leductai610@gmail.com</Text>
+          <Text style={styles.userName}>Nohoper</Text>
+          <Text style={styles.userEmail}>nohoper2502bn@gmail.com</Text>
         </View>
 
         {/* ================= DANH SÁCH MENU ================= */}

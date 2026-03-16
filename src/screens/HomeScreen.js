@@ -28,7 +28,7 @@ export default function HomeScreen() {
               <Text style={styles.locationLabel}>Your Location</Text>
               <View style={styles.locationRow}>
                 <Ionicons name="location-outline" size={16} color="#5B44E9" />
-                <Text style={styles.locationText}>Cầu Giấy, Hà Nội</Text>
+                <Text style={styles.locationText}>HÀ NỘI</Text>
               </View>
             </View>
 
@@ -173,9 +173,10 @@ const styles = StyleSheet.create({
   bellBtn: { width: 45, height: 45, borderRadius: 22.5, backgroundColor: '#FFF', justifyContent: 'center', alignItems: 'center', elevation: 3, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1 },
   
   // Thanh Search
-  searchContainer: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#5B44E9', marginHorizontal: 20, borderRadius: 30, paddingHorizontal: 20, height: 55 },
+  searchContainer: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#5B44E9', marginHorizontal: 20, borderRadius: 30, paddingHorizontal: 20, height: 55, marginTop: 20 },
   searchIcon: { marginRight: 10 },
   searchInput: { flex: 1, color: '#FFF', fontSize: 16 },
+
   
   // Categories
   categoriesContainer: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 20, marginTop: 25 },
