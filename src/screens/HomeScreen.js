@@ -1,29 +1,36 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { 
   View, Text, StyleSheet, SafeAreaView, ScrollView, 
   TextInput, TouchableOpacity, Dimensions, Image 
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { products } from '../screens/data/data';
 
-// Lấy chiều rộng màn hình để chia đều các nút danh mục
 const { width } = Dimensions.get('window');
 
 export default function HomeScreen() {
+
+  const [search, setSearch] = useState('');
+  const [isFocus, setIsFocus] = useState(false);
+
+  // filter dữ liệu
+  const filteredProducts = products.filter(item =>
+    item.name.toLowerCase().includes(search.toLowerCase())
+  );
+
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
         
-        {/* ================= PHẦN HEADER (NỀN VÀNG CÓ BO GÓC DƯỚI) ================= */}
+        {/* HEADER */}
         <View style={styles.headerBackground}>
           <View style={styles.headerTop}>
             
-            {/* Ảnh Avatar (Tạm dùng Icon) */}
             <Image 
-            source={require('../../assets/avatar.jpg')} 
-            style={{width: 45, height: 45, borderRadius: 22.5}} 
+              source={require('../../assets/avatar.jpg')} 
+              style={{width: 45, height: 45, borderRadius: 22.5}} 
             />
 
-            {/* Vị trí */}
             <View style={styles.locationContainer}>
               <Text style={styles.locationLabel}>Your Location</Text>
               <View style={styles.locationRow}>
@@ -32,27 +39,50 @@ export default function HomeScreen() {
               </View>
             </View>
 
-            {/* Nút Chuông */}
             <TouchableOpacity style={styles.bellBtn}>
               <Ionicons name="notifications-outline" size={24} color="#000" />
             </TouchableOpacity>
           </View>
 
-          {/* Thanh Tìm Kiếm */}
-          <View style={styles.searchContainer}>
-            <Ionicons name="search" size={20} color="#FFF" style={styles.searchIcon} />
-            <TextInput 
-              placeholder="Search your food" 
-              placeholderTextColor="#D0C9FA" 
-              style={styles.searchInput} 
-            />
-            <TouchableOpacity>
-              <Ionicons name="options-outline" size={24} color="#FFF" />
-            </TouchableOpacity>
+          {/* SEARCH */}
+          <View>
+            <View style={styles.searchContainer}>
+              <Ionicons name="search" size={20} color="#FFF" style={styles.searchIcon} />
+              <TextInput 
+                placeholder="Search your food" 
+                placeholderTextColor="#D0C9FA" 
+                style={styles.searchInput}
+                value={search}
+                onChangeText={setSearch}
+                onFocus={() => setIsFocus(true)}
+                onBlur={() => setIsFocus(false)}
+              />
+              <TouchableOpacity>
+                <Ionicons name="options-outline" size={24} color="#FFF" />
+              </TouchableOpacity>
+            </View>
+
+            {/* 🔥 GỢI Ý */}
+            {isFocus && search.length > 0 && (
+              <View style={styles.suggestionBox}>
+                {filteredProducts.map(item => (
+                  <TouchableOpacity 
+                    key={item.id}
+                    style={styles.suggestionItem}
+                    onPress={() => {
+                      setSearch(item.name);
+                      setIsFocus(false);
+                    }}
+                  >
+                    <Text>{item.name}</Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            )}
           </View>
         </View>
 
-        {/* ================= CATEGORIES (DANH MỤC SẢN PHẨM) ================= */}
+        {/* CATEGORIES */}
         <View style={styles.categoriesContainer}>
           <TouchableOpacity style={[styles.categoryCard, styles.categoryActive]}>
             <Ionicons name="pizza-outline" size={30} color="#FFF" />
@@ -60,91 +90,60 @@ export default function HomeScreen() {
           </TouchableOpacity>
           
           <TouchableOpacity style={styles.categoryCard}>
-            <Ionicons name="fast-food-outline" size={30} color="#000" />
+            <Ionicons name="fast-food-outline" size={30} />
             <Text style={styles.categoryText}>BURGER</Text>
           </TouchableOpacity>
           
           <TouchableOpacity style={styles.categoryCard}>
-            <Ionicons name="wine-outline" size={30} color="#000" />
+            <Ionicons name="wine-outline" size={30} />
             <Text style={styles.categoryText}>DRINK</Text>
           </TouchableOpacity>
           
           <TouchableOpacity style={styles.categoryCard}>
-            <Ionicons name="restaurant-outline" size={28} color="#000" />
+            <Ionicons name="restaurant-outline" size={28} />
             <Text style={styles.categoryText}>RICE</Text>
           </TouchableOpacity>
         </View>
 
-        {/* ================= BANNER KHUYẾN MÃI (NỀN ĐEN) ================= */}
+        {/* PROMO */}
         <View style={styles.promoContainer}>
           <View style={styles.promoBanner}>
             
-            {/* Nội dung chữ bên trái */}
             <View style={styles.promoContent}>
               <Text style={styles.promoTitle}>BURGER</Text>
               <Text style={styles.promoSubtitle}>Today's Hot offer</Text>
-              <View style={styles.ratingRow}>
-                {/* 3 Avatar nhỏ chồng lên nhau */}
-                <View style={styles.miniAvatarGroup}>
-                  <View style={[styles.miniAvatar, { backgroundColor: '#FFD700', zIndex: 3 }]} />
-                  <View style={[styles.miniAvatar, { backgroundColor: '#FF6B6B', marginLeft: -8, zIndex: 2 }]} />
-                  <View style={[styles.miniAvatar, { backgroundColor: '#4D4DFF', marginLeft: -8, zIndex: 1 }]} />
-                </View>
-                <Ionicons name="star" size={14} color="#FFD700" style={{ marginLeft: 8 }} />
-                <Text style={styles.ratingText}>4.9 (3k+ Rating)</Text>
-              </View>
             </View>
 
-            {/* Huy hiệu 10% OFF */}
             <View style={styles.discountBadge}>
               <Text style={styles.discountText}>10%{"\n"}OFF</Text>
             </View>
 
-            {/* Chỗ để ảnh Burger to (Tạm dùng khối màu cam) */}
             <Image 
-            source={require('../../assets/burger.png')} 
-            style={{width: 150, height: 150, position: 'absolute', right: -20, bottom: -10, zIndex: 1}} 
-            resizeMode="contain" 
+              source={require('../../assets/burger.png')} 
+              style={{width: 150, height: 150, position: 'absolute', right: -20, bottom: -10}} 
+              resizeMode="contain" 
             />
 
           </View>
         </View>
 
-        {/* Dấu chấm chuyển slide */}
-        <View style={styles.dotsContainer}>
-          <View style={[styles.dot, styles.dotActive]} />
-          <View style={styles.dot} />
-          <View style={styles.dot} />
-        </View>
-
-        {/* ================= DANH SÁCH POPULAR ITEMS ================= */}
+        {/* POPULAR */}
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>Popular Items</Text>
-          <TouchableOpacity>
-            <Text style={styles.viewAllText}>View All</Text>
-          </TouchableOpacity>
         </View>
         
         <View style={styles.popularContainer}>
-          {/* Card 1 */}
-          <View style={styles.popularCard}>
-             {/* Chỗ để ảnh Burger nhỏ */}
-             <Image 
-            source={require('../../assets/burgerr.png')} 
-            style={{width: '100%', height: 100, borderRadius: 10}} 
-            />
-             <Text style={styles.popularCardTitle}>BURGER</Text>
-          </View>
-
-          {/* Card 2 */}
-          <View style={styles.popularCard}>
-             {/* Chỗ để ảnh Pizza nhỏ */}
-            <Image 
-            source={require('../../assets/pizza.png')} 
-            style={{width: '100%', height: 100, borderRadius: 10}} 
-            />             
-             <Text style={styles.popularCardTitle}>PIZZA</Text>
-          </View>
+          {products.map(item => (
+            <View key={item.id} style={styles.popularCard}>
+              <Image 
+                source={item.image} 
+                style={{width: '100%', height: 100, borderRadius: 10}} 
+              />
+              <Text style={styles.popularCardTitle}>
+                {item.name}
+              </Text>
+            </View>
+          ))}
         </View>
 
       </ScrollView>
@@ -177,7 +176,19 @@ const styles = StyleSheet.create({
   searchIcon: { marginRight: 10 },
   searchInput: { flex: 1, color: '#FFF', fontSize: 16 },
 
-  
+  suggestionBox: {
+  backgroundColor: '#FFF',
+  marginHorizontal: 20,
+  borderRadius: 15,
+  marginTop: 5,
+  elevation: 5
+},
+
+suggestionItem: {
+  padding: 12,
+  borderBottomWidth: 1,
+  borderBottomColor: '#EEE'
+},
   // Categories
   categoriesContainer: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 20, marginTop: 25 },
   categoryCard: { width: (width - 70) / 4, height: 90, backgroundColor: '#FFF', borderRadius: 15, justifyContent: 'center', alignItems: 'center', elevation: 2, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.05 },
@@ -212,8 +223,25 @@ const styles = StyleSheet.create({
   sectionTitle: { fontSize: 18, fontWeight: 'bold', color: '#000' },
   viewAllText: { color: '#888', fontSize: 14, fontWeight: '500' },
   
-  popularContainer: { flexDirection: 'row', paddingHorizontal: 20, marginTop: 15, justifyContent: 'space-between' },
-  popularCard: { width: '47%', backgroundColor: '#FFF', borderRadius: 15, padding: 12, alignItems: 'center', elevation: 3, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1 },
+popularContainer: {
+  flexDirection: 'row',
+  flexWrap: 'wrap', // 🔥 quan trọng
+  paddingHorizontal: 20,
+  marginTop: 15,
+  justifyContent: 'space-between'
+},
+popularCard: {
+  width: '48%', // 🔥 2 item / hàng
+  backgroundColor: '#FFF',
+  borderRadius: 15,
+  padding: 12,
+  marginBottom: 15, // cách hàng
+  alignItems: 'center',
+  elevation: 3,
+  shadowColor: '#000',
+  shadowOffset: { width: 0, height: 2 },
+  shadowOpacity: 0.1
+},
   popularImgPlaceholder: { width: '100%', height: 100, borderRadius: 10, backgroundColor: '#E0E0E0', justifyContent: 'center', alignItems: 'center' },
   popularCardTitle: { marginTop: 12, fontWeight: 'bold', fontSize: 15, color: '#000' }
 });

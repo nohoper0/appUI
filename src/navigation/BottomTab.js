@@ -1,18 +1,23 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
-
-// Import 4 màn hình vừa tạo
 import HomeScreen from '../screens/HomeScreen';
 import CartScreen from '../screens/CartScreen';
 import InboxScreen from '../screens/InboxScreen';
 import ProfileScreen from '../screens/ProfileScreen';
+import LoginScreen from '../screens/LoginScreen';
+import { AuthContext } from '../screens/AuthContext';
 
 const Tab = createBottomTabNavigator();
 
 export default function BottomTab() {
-  return (
-    <Tab.Navigator
+  const { user } = useContext(AuthContext);
+
+  if (!user) {
+    return <LoginScreen />;
+  }
+
+  return (<Tab.Navigator
       screenOptions={({ route }) => ({
         headerShown: false, // Ẩn thanh tiêu đề bên trên
         tabBarActiveTintColor: '#5B44E9', // Màu xanh tím giống Figma
